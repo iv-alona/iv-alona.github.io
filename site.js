@@ -97,7 +97,7 @@ for (const b of document.querySelectorAll('.lang [data-lang]')) {
   if (!btn) return;
   const sys = matchMedia('(prefers-color-scheme: dark)');
   const cur = () => root.dataset.theme || (sys.matches ? 'dark' : 'light');
-  const label = () => btn.setAttribute('aria-label', t(cur() === 'dark' ? 'Light theme' : 'Dark theme'));
+  const label = () => { const l = t(cur() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); btn.setAttribute('aria-label', l); btn.title = l; };
   label(); sys.addEventListener('change', label);
   const apply = next => { root.dataset.theme = next; try { localStorage.setItem('theme', next); } catch {} label(); };
   btn.addEventListener('click', () => {
