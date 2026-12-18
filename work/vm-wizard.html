@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM Wizard case study</title>
+<meta name="description" content="Virtual Machine Wizard: designing for error prevention and recovery. UX/UI case study by Alona Ivashko.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alona Ivashko">
+<meta property="og:title" content="Virtual Machine Wizard · Alona Ivashko">
+<meta property="og:description" content="Virtual Machine Wizard: designing for error prevention and recovery. UX/UI case study by Alona Ivashko.">
+<meta property="og:url" content="https://iv-alona.github.io/work/vm-wizard.html">
+<meta property="og:image" content="https://iv-alona.github.io/assets/og/vm-wizard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<script>(function(){var d=document.documentElement,L=['en','uk','pl'];d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('lang');if(q&&L.indexOf(q)>-1)localStorage.setItem('lang',q);if(!l){var n=(navigator.language||'en').slice(0,2).toLowerCase();l=n==='uk'?'uk':n==='pl'?'pl':'en'}if(L.indexOf(l)<0)l='en';d.lang=l;if(l!=='en'){d.classList.add('i18n-wait');document.write('<script src="../i18n/'+l+'.js"><\/script>')}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="case">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html">Alona Ivashko</a>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="../work.html" aria-current="true">Case studies</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+  <div class="ctrl">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="uk" lang="uk" title="Українська">UA</button><button type="button" data-lang="pl" lang="pl" title="Polski">PL</button></div>
+    <button class="theme" type="button" aria-label="Dark theme"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</div></header>
+
+<main id="main">
+<section class="wrap case-hero">
+  <a class="back" href="../work.html">← All case studies</a>
+  <h1>Virtual Machine Wizard</h1>
+  <p class="lead">A four-step wizard for creating virtual machines, designed around preventing errors and recovering from them. Inline validation suggests fixes, the stepper doubles as navigation, Review lets users edit any group in one click, and a failed creation keeps every setting.</p>
+  <a class="btn primary case-cta" href="https://iv-alona.github.io/vm-wizard/" target="_blank" rel="noopener">Open prototype</a>
+  <div class="meta">
+    <div><b>Role</b>UX/UI Designer, solo, end to end</div>
+    <div><b>Tools</b>Figma, FigJam, Claude</div>
+    <div><b>Prototype</b>React + TypeScript</div>
+    <div><b>Deliverables</b>Mid- and hi-fi, light and dark, coded prototype</div>
+  </div>
+  <div class="tldr" aria-label="In short">
+    <div><b>Problem</b>Creating a VM is a dense technical form where one wrong value can mean starting over.</div>
+    <div><b>What I did</b>Competitive analysis, user flows, a heuristic evaluation and a working React prototype on shared design tokens.</div>
+    <div><b>Outcome</b>13 usability issues found and 12 fixed before user testing, with error paths designed as carefully as the happy path.</div>
+  </div>
+</section>
+<div class="wrap cover"><img class="img-light" src="../assets/img/vm/card.webp" alt="Virtual Machine Wizard: Review and Create step in light and dark themes" width="2400" height="1500"><img class="img-dark" src="../assets/img/vm/card-dark.webp" alt="Virtual Machine Wizard: Review and Create step in light and dark themes" width="2400" height="1500"></div>
+
+<div class="wrap">
+<div class="live">
+  <p><b>The project is alive.</b> Try the working prototype: switch light and dark themes, tick “Next ‘Create VM’ fails” to walk through recovery, type <code>100</code> MB on CPU &amp; RAM, or the taken name <code>VMHome1</code>.</p>
+  <a class="btn primary" href="https://iv-alona.github.io/vm-wizard/" target="_blank" rel="noopener">Open prototype</a>
+</div>
+
+<section class="sec prose">
+  <h2>The Task</h2>
+  <p>Design a wizard for creating a virtual machine: the user names the VM, picks an operating system, allocates CPU and RAM, and sets up disks.</p>
+  <p>Every field here is technical and limited by the host, so one wrong value can stop the VM from being created. The interface has to keep users oriented, catch mistakes early, and help them recover when something still goes wrong.</p>
+</section>
+
+<section class="sec">
+  <div class="prose"><h2>The Users</h2><p>Three proto-personas, based on assumptions and product research.</p></div>
+  <div class="cards">
+    <div class="card"><h4>The Admin</h4><p class="mute">System administrator, creates VMs every week</p><p><b>Goal:</b> create a correctly sized VM fast, without surprises.</p><p><b>Pain points:</b> errors appear only after “Create”; re-entering data after a mistake.</p><p><b>Needs:</b> smart defaults, inline validation, Review with Edit.</p></div>
+    <div class="card"><h4>The Developer</h4><p class="mute">DevOps or developer, needs a test VM from time to time</p><p><b>Goal:</b> get a working VM now. Knows the OS and size, not hypervisor terms.</p><p><b>Pain points:</b> jargon (thin, thick, nested virtualisation), unknown host limits.</p><p><b>Needs:</b> plain-language hints, visible limits, safe defaults.</p></div>
+    <div class="card"><h4>The Generalist</h4><p class="mute">IT generalist in a small company or MSP, rarely</p><p><b>Goal:</b> set up a VM for a team without breaking the host.</p><p><b>Pain points:</b> unsure what is safe; afraid of irreversible actions.</p><p><b>Needs:</b> guided steps, confirmations, clear errors with a way back.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose"><h2>Competitive Analysis</h2><p>How five products handle the same task: creating a virtual machine.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Product</th><th>Structure</th><th>Expert shortcut</th><th>Final step</th><th>After creation</th></tr></thead>
+    <tbody>
+      <tr><th>VMware vSphere</th><td>Sequential wizard steps</td><td>Clone a VM or deploy from a template</td><td>“Ready to complete” → Finish</td><td>VM appears in the inventory</td></tr>
+      <tr><th>Proxmox VE</th><td>Modal with 8 tabs</td><td>“Advanced” checkbox shows extra options</td><td>Confirm tab + “Start after created”</td><td>VM appears in the node tree</td></tr>
+      <tr><th>Hyper-V Manager</th><td>Wizard pages with a page list</td><td>“Finish” on page one uses defaults</td><td>Summary → Finish</td><td>VM appears in the list</td></tr>
+      <tr><th>VirtualBox 7</th><td>Guided steps or Expert mode</td><td>Expert mode</td><td>Summary → Finish</td><td>VM appears in the list</td></tr>
+      <tr><th>Azure portal</th><td>Tabs: Basics, Disks, Networking…</td><td>“Review + create” from any tab</td><td>Validation, then Create</td><td>Deployment progress → “Go to resource”</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card rose prose">
+    <h4>What I Took from It</h4>
+    <ul>
+      <li><b>Steps and a final summary are the norm,</b> so the wizard has four steps and Review.</li>
+      <li class="lbl"><b>Experts need a shortcut</b> “Review and create” is available on every step.</li>
+      <li class="lbl"><b>Validate before creating and show what happens next</b> Validation on every step, a creation progress screen, and “Go to VM” at the end.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Process</h2>
+    <ol>
+      <li><b>Research and user flows.</b> Mapped the happy path and every error path in FigJam.</li>
+      <li><b>Mid-fidelity.</b> All screens and an interactive Figma prototype with two flows: “Happy path” and “Murphy’s law”.</li>
+      <li><b>High-fidelity.</b> A visual style and a token-based design system with light and dark themes.</li>
+      <li><b>Coded prototype.</b> Rebuilt the wizard in React with real validation and real data on every screen.</li>
+      <li><b>Heuristic evaluation.</b> Reviewed the prototype against Nielsen’s 10 heuristics and fixed 12 of 13 issues.</li>
+    </ol>
+    <p><a href="https://www.figma.com/board/4AkzUeJwMuqaMHN69SwQro/Wizard-User-Flow?node-id=0-1" target="_blank" rel="noopener">User flows in FigJam</a> · <a href="https://www.figma.com/design/wPsFTUOM7FXCoJGfTKZQqm">Design file in Figma</a></p>
+  </div>
+  <figure class="shot"><a href="../assets/img/vm/flow-diagram.webp"><img src="../assets/img/vm/flow-diagram.webp" alt="Flow diagram: creating a VM in the wizard" loading="lazy" width="2048" height="573"></a><figcaption>Every step, decision and check in one map.</figcaption></figure>
+  <p class="fig-link"><a class="btn" href="https://www.figma.com/board/4AkzUeJwMuqaMHN69SwQro/Wizard-User-Flow?node-id=0-1" target="_blank" rel="noopener">Open the user flow in FigJam <span class="arr" aria-hidden="true">↗</span></a></p>
+  <figure class="shot"><a href="../assets/img/vm/flow-happy.webp"><img src="../assets/img/vm/flow-happy.webp" alt="User flow: happy path" loading="lazy" width="2048" height="428"></a><figcaption class="cap">Happy path</figcaption></figure>
+  <figure class="shot"><a href="../assets/img/vm/flow-murphy.webp"><img src="../assets/img/vm/flow-murphy.webp" alt="User flow: Murphy's law" loading="lazy" width="2048" height="253"></a><figcaption class="cap">Murphy’s law: errors and recovery</figcaption></figure>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Design Problems and Their Solutions</h2>
+    <h3>One Decision at a Time</h3>
+    <p>Name, OS, CPU, RAM, nested virtualisation and several disks are too much for one screen. A four-step wizard, <b>General → CPU &amp; RAM → Disks → Review and create</b>, answers one question per step and shows host limits right where they matter.</p>
+    <h3>A Stepper That Shows “Where Am I” and “How Far Have I Got”</h3>
+    <p>The stepper is also the navigation and keeps two signals apart: the open step is always highlighted, every visited step keeps its green check, and jumping forward checks every step in between first.</p>
+  </div>
+  <figure class="shot"><a href="../assets/img/vm/stepper-back.webp"><img src="../assets/img/vm/stepper-back.webp" alt="Stepper after going back" loading="lazy" width="1920" height="1600"></a></figure>
+  <div class="prose">
+    <h3>Validation That Helps Instead of Blocking</h3>
+    <ul>
+      <li><b>Next is never disabled.</b> Clicking it highlights the fields that need attention and shows a banner that names each field and links to it.</li>
+      <li><b>Taken names are caught while typing,</b> and the wizard offers a free name in one click.</li>
+      <li class="lbl"><b>Likely mistakes are recognised</b> “100 MB” of RAM triggers “Did you mean 100 GB?”.</li>
+    </ul>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/name-taken.webp"><img src="../assets/img/vm/name-taken.webp" alt="Name taken with suggestion" loading="lazy" width="1920" height="1600"></a></figure>
+    <figure><a href="../assets/img/vm/unit-mistake.webp"><img src="../assets/img/vm/unit-mistake.webp" alt="Unit mistake suggestion" loading="lazy" width="1920" height="1600"></a></figure>
+  </div>
+  <div class="prose">
+    <h3>Disks: Sensible Defaults and Clear Rules</h3>
+    <p>A default disk the user can edit, a short dialog with a suggested name and free datastore space, Thin and Thick explained side by side, a running total, and Undo after removing a disk.</p>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/disks.webp"><img src="../assets/img/vm/disks.webp" alt="Disks step" loading="lazy" width="1920" height="1600"></a></figure>
+    <figure><a href="../assets/img/vm/disk-modal.webp"><img src="../assets/img/vm/disk-modal.webp" alt="Add disk dialog" loading="lazy" width="1920" height="1600"></a></figure>
+  </div>
+  <div class="prose">
+    <h3>Review and Edit Without Losing Your Place</h3>
+    <p>Review groups settings the same way as the steps. Each group has an <b>Edit</b> button, and <b>Back to review</b> returns straight to the summary.</p>
+  </div>
+  <figure class="shot"><a href="../assets/img/vm/review.webp"><img src="../assets/img/vm/review.webp" alt="Review and create step" loading="lazy" width="1920" height="1600"></a></figure>
+  <div class="prose">
+    <h3>Designing for When Things Go Wrong</h3>
+    <p>Creation shows real progress in clear stages. A failure explains the cause, keeps every setting and offers the fix as the main action. Leaving is confirmed only when there is something to lose.</p>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/creating.webp"><img src="../assets/img/vm/creating.webp" alt="Creating VM progress" loading="lazy" width="1920" height="1600"></a></figure>
+    <figure><a href="../assets/img/vm/success.webp"><img src="../assets/img/vm/success.webp" alt="VM created" loading="lazy" width="1920" height="1600"></a></figure>
+    <figure><a href="../assets/img/vm/failure.webp"><img src="../assets/img/vm/failure.webp" alt="Creation failed" loading="lazy" width="1920" height="1600"></a></figure>
+    <figure><a href="../assets/img/vm/review-failed.webp"><img src="../assets/img/vm/review-failed.webp" alt="Review after failure" loading="lazy" width="1920" height="1600"></a></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Heuristic Evaluation</h2>
+    <p>Before testing with users, I reviewed the working prototype against Nielsen’s 10 usability heuristics. I found 13 issues: 2 serious, 6 minor and 5 cosmetic, none critical. I fixed 12 of them in the prototype and in Figma; starting the VM right after creation is a new feature, so it moved to future steps.</p>
+    <h3>Failure Screen: The Main Action Now Fixes the Problem</h3>
+    <p><b>Before:</b> the primary button was “Retry”, which repeated the same request and was certain to fail again. <b>After:</b> the primary action is “Edit CPU &amp; RAM”, and the message says how much RAM is available.</p>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/before-failure.webp"><img src="../assets/img/vm/before-failure.webp" alt="Failure screen before" loading="lazy" width="1920" height="1600"></a><figcaption class="cap">Before</figcaption></figure>
+    <figure><a href="../assets/img/vm/failure.webp"><img src="../assets/img/vm/failure.webp" alt="Failure screen after" loading="lazy" width="1920" height="1600"></a><figcaption class="cap">After</figcaption></figure>
+  </div>
+  <div class="prose">
+    <h3>Error Banner: From “Something Is Wrong” to “What and Where”</h3>
+    <p>A generic “Fix the errors on this step” banner became a list of each field with its reason, each linking to the field.</p>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/before-unit-mistake.webp"><img src="../assets/img/vm/before-unit-mistake.webp" alt="Error banner before" loading="lazy" width="1920" height="1600"></a><figcaption class="cap">Before</figcaption></figure>
+    <figure><a href="../assets/img/vm/unit-mistake.webp"><img src="../assets/img/vm/unit-mistake.webp" alt="Error banner after" loading="lazy" width="1920" height="1600"></a><figcaption class="cap">After</figcaption></figure>
+  </div>
+  <div class="prose">
+    <h3>Other Fixes</h3>
+    <ul>
+      <li><b>Thin and Thick explained side by side</b> in the list, so they can be compared without picking each one.</li>
+      <li><b>Undo after removing a disk</b> instead of losing its settings.</li>
+      <li><b>Free datastore space</b> in the disk dialog and a total under the disk list, like the host limits for CPU and RAM.</li>
+      <li><b>Minimum RAM for the chosen OS</b> under the RAM field, taken from the vendors’ documentation.</li>
+      <li><b>Smaller fixes:</b> one verb for one action (“Add disk”), a placeholder that isn’t a taken name, hints that add information instead of repeating it.</li>
+    </ul>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/provisioning.webp"><img src="../assets/img/vm/provisioning.webp" alt="Add disk dialog with Thin and Thick explained" loading="lazy" width="1920" height="1600"></a></figure>
+    <figure><a href="../assets/img/vm/undo.webp"><img src="../assets/img/vm/undo.webp" alt="Disk removed, with Undo" loading="lazy" width="1920" height="1600"></a></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Design Evolution</h2>
+    <p>I kept mid-fidelity grayscale on purpose: structure, flows and copy were settled before any visual style, so the high-fidelity screens keep the same layout and wording.</p>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/midfi-review.webp"><img src="../assets/img/vm/midfi-review.webp" alt="Mid-fidelity review" loading="lazy" width="936" height="776"></a><figcaption class="cap">Mid-fidelity</figcaption></figure>
+    <figure><a href="../assets/img/vm/hifi-review.webp"><img src="../assets/img/vm/hifi-review.webp" alt="High-fidelity review" loading="lazy" width="1008" height="848"></a><figcaption class="cap">High-fidelity</figcaption></figure>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/midfi-name-taken.webp"><img src="../assets/img/vm/midfi-name-taken.webp" alt="Mid-fidelity name taken" loading="lazy" width="936" height="776"></a><figcaption class="cap">Mid-fidelity</figcaption></figure>
+    <figure><a href="../assets/img/vm/hifi-name-taken.webp"><img src="../assets/img/vm/hifi-name-taken.webp" alt="High-fidelity name taken" loading="lazy" width="1008" height="848"></a><figcaption class="cap">High-fidelity</figcaption></figure>
+  </div>
+  <div class="prose"><h3>Options I Considered</h3></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Question</th><th>Rejected</th><th>Chosen</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><th>What if a step is invalid?</th><td>Disable “Next”</td><td>Keep “Next” active, validate on click</td><td>A disabled button doesn’t say what’s wrong, and keyboard and screen-reader users can’t easily find out why.</td></tr>
+      <tr><th>What is the stepper?</th><td>A progress indicator only</td><td>Clickable navigation with two separate signals</td><td>Users often go back to change one value.</td></tr>
+      <tr><th>When to show errors?</th><td>Validate every field while typing</td><td>Live check for names; format errors after “Next”</td><td>Flagging a half-typed value only distracts.</td></tr>
+      <tr><th>How do disks start?</th><td>Empty list</td><td>A default, editable disk</td><td>Every VM needs a disk.</td></tr>
+      <tr><th>How to fix something on Review?</th><td>Go back through the steps</td><td>“Edit” opens the step, “Back to review” returns</td><td>One change shouldn’t cost three screens.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Visual Design and Accessibility</h2>
+    <p>A light, modern high-tech style: soft rounded shapes, a cool blue-violet accent and no heavy colours. All colours, type, spacing and radii are design tokens with Light and Dark modes, and the coded prototype uses the same tokens.</p>
+  </div>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/ui-kit-foundations.webp"><img src="../assets/img/vm/ui-kit-foundations.webp" alt="UI kit foundations" loading="lazy" width="1416" height="2400"></a></figure>
+    <figure><a href="../assets/img/vm/ui-kit-states.webp"><img src="../assets/img/vm/ui-kit-states.webp" alt="Component states" loading="lazy" width="1600" height="1915"></a></figure>
+  </div>
+  <figure class="shot"><a href="../assets/img/vm/ui-kit-themes.webp"><img src="../assets/img/vm/ui-kit-themes.webp" alt="Themes: Light and Dark tokens" loading="lazy" width="2130" height="1615"></a></figure>
+  <div class="duo">
+    <figure><a href="../assets/img/vm/dark-general.webp"><img src="../assets/img/vm/dark-general.webp" alt="Dark theme, General step" loading="lazy" width="1920" height="1600"></a></figure>
+    <figure><a href="../assets/img/vm/dark-review.webp"><img src="../assets/img/vm/dark-review.webp" alt="Dark theme, Review step" loading="lazy" width="1920" height="1600"></a></figure>
+  </div>
+  <div class="prose">
+    <ul>
+      <li>Labels sit above fields, hints between label and field, errors right below the field.</li>
+      <li>Everything works from the keyboard, including dropdowns and dialogs.</li>
+      <li>Screen readers announce the current step, errors and creation progress.</li>
+      <li>Animations turn off for users who choose reduced motion.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec prose">
+  <h2>The Result</h2>
+  <ul>
+    <li>A flow that breaks a dense technical task into clear steps, without slowing down experienced users.</li>
+    <li>Validation that catches taken names, wrong units and resource limits when they happen and offers a fix.</li>
+    <li>Error paths designed as carefully as the happy path.</li>
+    <li>A token-based design system with light and dark themes, and a coded prototype on the same tokens.</li>
+    <li>A heuristic evaluation before user testing: 13 issues found, 12 fixed.</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <div class="next">
+    <a href="agentflow.html"><small>Previous</small><b>AI Agent Management Platform</b></a>
+    <a href="book-stay.html"><small>Next</small><b>Hotel Booking Platform</b></a>
+  </div>
+</section>
+</div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-intro">
+        <h2>Let’s Work Together</h2>
+        <ul class="links">
+          <li><a href="https://linkedin.com/in/alona-ivashko" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mute">Profile and work history</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://www.behance.net/alonaivashko" target="_blank" rel="noopener"><span>Behance</span><span class="mute">Visual projects and case studies</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://t.me/hexaoxacyclononane" target="_blank" rel="noopener"><span>Telegram</span><span class="mute">@hexaoxacyclononane</span><i aria-hidden="true">↗</i></a></li>
+        </ul>
+      </div>
+      <form class="cform" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <p class="flabel">Write to me</p>
+        <input type="hidden" name="access_key" value="fdaaf715-24f7-4e24-b3c3-0e4110c125fe">
+        <input type="hidden" name="subject" value="New message from your portfolio site">
+        <input type="hidden" name="from_name" value="Portfolio site">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cf-row">
+          <label><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+        <div class="cf-foot"><button class="btn primary" type="submit">Send message</button><p class="cf-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="year">2026</span> Alona Ivashko</span>
+      <nav class="flinks" aria-label="Footer"><a href="../index.html">Home</a><a href="../work.html">Case studies</a><a href="../about.html">About</a></nav>
+      <a class="totop" href="#">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<button class="fab-top" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+<script src="../site.js"></script>
+</body>
+</html>

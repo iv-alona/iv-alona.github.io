@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentFlow case study</title>
+<meta name="description" content="AgentFlow: a self-hosted platform for managing AI agents. UX/UI case study by Alona Ivashko.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alona Ivashko">
+<meta property="og:title" content="AgentFlow: AI Agent Management Platform · Alona Ivashko">
+<meta property="og:description" content="AgentFlow: a self-hosted platform for managing AI agents. UX/UI case study by Alona Ivashko.">
+<meta property="og:url" content="https://iv-alona.github.io/work/agentflow.html">
+<meta property="og:image" content="https://iv-alona.github.io/assets/og/agentflow.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<script>(function(){var d=document.documentElement,L=['en','uk','pl'];d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('lang');if(q&&L.indexOf(q)>-1)localStorage.setItem('lang',q);if(!l){var n=(navigator.language||'en').slice(0,2).toLowerCase();l=n==='uk'?'uk':n==='pl'?'pl':'en'}if(L.indexOf(l)<0)l='en';d.lang=l;if(l!=='en'){d.classList.add('i18n-wait');document.write('<script src="../i18n/'+l+'.js"><\/script>')}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="case">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html">Alona Ivashko</a>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="../work.html" aria-current="true">Case studies</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+  <div class="ctrl">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="uk" lang="uk" title="Українська">UA</button><button type="button" data-lang="pl" lang="pl" title="Polski">PL</button></div>
+    <button class="theme" type="button" aria-label="Dark theme"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</div></header>
+
+<main id="main">
+<section class="wrap case-hero">
+  <a class="back" href="../work.html">← All case studies</a>
+  <h1>AgentFlow: AI Agent Management Platform</h1>
+  <p class="lead">A self-hosted platform where engineering teams configure and manage AI agents: they give agents tasks, watch them work, and review every change before it ships.</p>
+  <div class="meta">
+    <div><b>Product</b>B2B SaaS, self-hosted</div>
+    <div><b>Platform</b>Desktop web</div>
+    <div><b>Scope</b>Research, flows, UI, design system</div>
+    <div><b>Themes</b>Light and dark</div>
+  </div>
+  <div class="tldr" aria-label="In short">
+    <div><b>Problem</b>AI agent spend is hard to see and control, and teams don’t trust agents with their code.</div>
+    <div><b>What I did</b>Desk research, a review of 4 competitors, user flows, key screens and a token-based design system in light and dark.</div>
+    <div><b>Outcome</b>A hi-fi prototype ready to build, checked against WCAG AA: text layers failing contrast went from 165 to 0.</div>
+  </div>
+</section>
+<div class="wrap cover"><img class="img-light" src="../assets/img/agentflow/cover.webp" alt="AgentFlow on a laptop mockup" width="2400" height="1350"><img class="img-dark" src="../assets/img/agentflow/cover-dark.webp" alt="AgentFlow on a laptop mockup" width="2400" height="1350"></div>
+
+<div class="wrap">
+<section class="sec prose">
+  <h2>The Challenge</h2>
+  <p>Engineering teams now run LLMs and AI agents every day, but the spending behind them is hard to see and harder to control.</p>
+  <ul>
+    <li class="lbl"><b>For the business</b> Token usage grows with every new agent and teammate, and nobody can say who spends what, on which tasks, or whether it was worth it. Budgets get split by guesswork, not by data.</li>
+    <li class="lbl"><b>For the team</b> Picking the right plan and model for each task is left to habit. People often forget to switch from the most powerful model, so a small fix burns the same tokens as a complex refactor.</li>
+  </ul>
+  <p>The challenge was to make spending visible and controlled by design, without slowing people down.</p>
+  <h3>The Solution</h3>
+  <ul>
+    <li class="lbl"><b>Model access set by the admin</b> Each member gets only the model tiers they need (Fast, Balanced or Strong), so the costliest models are used on purpose.</li>
+    <li class="lbl"><b>Auto model switching</b> An agent starts on the cheapest allowed tier and moves up only when checks fail.</li>
+    <li class="lbl"><b>Budgets that hold</b> Limits per task and per member pause the agent instead of overspending.</li>
+    <li class="lbl"><b>Tasks with a clear result</b> A definition of done, a live execution log and a review before merge.</li>
+  </ul>
+  <p><a class="btn primary" href="https://drive.google.com/file/d/1Ci7xzHNz2UuQqUUzueOCEo1Hwuk9De5o/view?usp=sharing">Watch the prototype video</a></p>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Research</h2>
+    <p>I started with desk research: what engineering teams expect and fear when AI agents change their code. Sources: Stack Overflow Developer Survey 2025–2026, GitHub Octoverse 2026, two 2026 studies of Reddit discussions about AI coding agents, and a Hacker News thread about an agent that deleted a production database.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Agent Use Is Growing Fast</h4><p>59% of developers used AI agents by April 2026, up from 31% a year earlier. Over 40% of GitHub pull requests now start with an agent.</p></div>
+    <div class="card"><h4>Trust Is Conditional</h4><p>46% of developers don’t trust the accuracy of AI output, and 93% need source attribution before they trust it.</p></div>
+    <div class="card"><h4>Agents Going Beyond Permissions</h4><p>43.1% of security complaints are unauthorised file operations. Common advice: never give an agent write access to production.</p></div>
+    <div class="card"><h4>Review Is the New Bottleneck</h4><p>50.2% of agent pull requests got no review comments at all.</p></div>
+  </div>
+  <figure class="shot"><img class="img-light" src="../assets/img/agentflow/findings.webp" alt="Research findings summary" loading="lazy" width="1728" height="736"><img class="img-dark" src="../assets/img/agentflow/findings-dark.webp" alt="Research findings summary" loading="lazy" width="1728" height="736"></figure>
+
+  <div class="prose">
+    <h3>Competitive Analysis</h3>
+    <p>I compared AgentFlow with four leading coding agents on the moments that decide trust. Every competitor delivers work as a pull request, so review is table stakes. The gaps are elsewhere: none of them is fully self-hosted, approvals mostly live in config files, and cost control stops at an account-wide limit.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>AgentFlow</th><th>GitHub Copilot</th><th>Cursor</th><th>Devin</th><th>OpenAI Codex</th></tr></thead>
+    <tbody>
+      <tr><th>Where it runs</th><td>Self-hosted</td><td>Cloud</td><td>Cloud + own runners</td><td>Cloud</td><td>Cloud or local</td></tr>
+      <tr><th>How results arrive</th><td>Review with acceptance criteria</td><td>Draft PR</td><td>PR + artifacts</td><td>Session</td><td>Workspace changes</td></tr>
+      <tr><th>Risky actions</th><td>Approved per action</td><td>Workflow-level approval</td><td>Config and hooks</td><td>Not documented</td><td>Policy-based</td></tr>
+      <tr><th>Admin and access</th><td>Roles and per-member access</td><td>Repo permissions</td><td>Repo permissions</td><td>Budgets per organisation</td><td>Managed configuration</td></tr>
+      <tr><th>Cost control</th><td>Budgets and model tiers</td><td>Not documented</td><td>Spend limit</td><td>Budget tree</td><td>Not described</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Based on each product’s official documentation, checked in November 2026.</p>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>From Insights to Solutions</h2>
+    <p>The research surfaced six problems that stop teams from trusting AI agents. Each one shaped a part of AgentFlow.</p>
+  </div>
+
+  <h3>1. Execution Log: No More Black Box</h3>
+  <div class="pair">
+    <div class="card bad"><h4>Problem</h4><p>Lack of transparency was the top privacy complaint about AI coding tools (45.9%), and 93% of developers need to see sources before they trust AI.</p></div>
+    <div class="card good"><h4>Solution</h4><p>A live execution log shows every thought, command and result. Risky steps (force-push, sudo, deleting files) pause until someone approves or denies. Run steps and checks show progress at a glance.</p></div>
+  </div>
+
+  <h3>2. Tasks with a Clear Definition of Done</h3>
+  <div class="pair">
+    <div class="card bad"><h4>Problem</h4><p>An agent gets a vague request like “fix the leaked key” and decides on its own what “done” means. The reviewer has to guess what to check.</p></div>
+    <div class="card good"><h4>Solution</h4><p>A structured task: goal, repository and branch, budget and approval rule. “Done when…” criteria, some checked by the agent, others by a person. Simple constraints like “don’t touch migrations”.</p></div>
+  </div>
+
+  <h3>3. Getting Started Without Expertise</h3>
+  <div class="pair">
+    <div class="card bad"><h4>Problem</h4><p>Setting up an agent from scratch means writing prompts and choosing tools and models. Many teams give up after the first attempt.</p></div>
+    <div class="card good"><h4>Solution</h4><p>Ready-made templates, a guided first-run setup, a drafted prompt from a one-sentence description, and a playground with a readiness check before deploy.</p></div>
+  </div>
+
+  <h3>4. Team Access That Stays Under Control</h3>
+  <div class="pair">
+    <div class="card bad"><h4>Problem</h4><p>As the team grows, someone has to decide who can do what. People join and leave, and passwords get shared over chat.</p></div>
+    <div class="card good"><h4>Solution</h4><p>An admin console with roles and status, per-member access to agents and model tiers, and safe invites with a one-time password that expires in 72 hours.</p></div>
+  </div>
+
+  <h3>5. Model Access: Paying Only Where It’s Needed</h3>
+  <div class="pair">
+    <div class="card bad"><h4>Problem</h4><p>Teams run every agent on the most powerful model by default, so routine tasks burn expensive tokens. 38% of organisations already set AI usage limits.</p></div>
+    <div class="card good"><h4>Solution</h4><p>Fast, Balanced and Strong tiers. The admin decides which tiers each member may use, and Auto starts with the cheapest allowed tier, moving up only if checks fail.</p></div>
+  </div>
+
+  <h3>6. Self-Hosted: No Code Leaves the Company</h3>
+  <div class="pair">
+    <div class="card bad"><h4>Problem</h4><p>Many companies can’t let source code leave their own infrastructure because of security policies, regulation or client contracts.</p></div>
+    <div class="card good"><h4>Solution</h4><p>Installed on the company’s own server, with a setup designed for the DevOps engineer: one-time setup token, recovery-only root account, required two-factor, and no email server needed.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Design Process and Key Screens</h2>
+    <p>Every flow has a detailed user flow: each screen and what’s on it, every action and decision, error states and the way back. Below is Flow 5, from the first agent to a merged result.</p>
+  </div>
+  <figure class="shot"><a href="../assets/img/agentflow/user-flow.webp" target="_blank" rel="noopener"><img src="../assets/img/agentflow/user-flow.webp" alt="User flow 5: agent, task and review" width="2340" height="4390" loading="lazy"></a><figcaption>Click to open full size.</figcaption></figure>
+
+  <div class="prose">
+    <h3>Onboarding: A Secure Setup for One Person</h3>
+    <p>A one-time setup token instead of a default password, a root account for recovery only, and a “Root setup · N of 4” progress with a “What happens next” panel on every step.</p>
+  </div>
+  <div class="duo">
+    <figure><img src="../assets/img/agentflow/recovery-codes.webp" alt="Save recovery codes screen" width="1440" height="960" loading="lazy"></figure>
+    <figure><img src="../assets/img/agentflow/server-not-responding.webp" alt="Server not responding state" width="1440" height="960" loading="lazy"></figure>
+  </div>
+
+  <div class="prose">
+    <h3>First-Run Setup Inside the Admin Console</h3>
+    <p>Four steps that lead to a working agent: two-factor, a model, a workspace budget and GitHub. Each step ends with a ✓, a confirmation that stays, and a hint to the next tab.</p>
+  </div>
+  <div class="trio">
+    <figure><img src="../assets/img/agentflow/fr-coach.webp" alt="Dashboard coach mark pointing to Admin" width="1440" height="1026" loading="lazy"></figure>
+    <figure><img src="../assets/img/agentflow/fr-model.webp" alt="Model connected, next: budget" width="1440" height="960" loading="lazy"></figure>
+    <figure><img src="../assets/img/agentflow/fr-ready.webp" alt="Setup complete, workspace is ready" width="1440" height="960" loading="lazy"></figure>
+  </div>
+
+  <div class="prose">
+    <h3>Admin Console: Access Given on Purpose</h3>
+    <p>One form for role, agents and model tiers, clear invite status, and a secure fallback when there is no email server: the password is shown once and can’t be opened again.</p>
+  </div>
+  <div class="duo">
+    <figure><img src="../assets/img/agentflow/people.webp" alt="People list with just you" width="1440" height="960" loading="lazy"></figure>
+    <figure><img src="../assets/img/agentflow/add-member.webp" alt="Add member form" width="1440" height="960" loading="lazy"></figure>
+  </div>
+
+  <div class="prose">
+    <h3>Agent Builder: The First Agent in Minutes</h3>
+    <p>Start from a template or describe the job in one sentence. Each setting has its own place with a status, “Ready to deploy · 3 of 3” shows what’s left, and the playground catches missing access on a real task.</p>
+  </div>
+  <div class="duo">
+    <figure><img src="../assets/img/agentflow/builder-prompt.webp" alt="Agent Builder with drafted prompt" width="1440" height="960" loading="lazy"></figure>
+    <figure><img src="../assets/img/agentflow/builder-test-failed.webp" alt="Agent Builder playground test failed" width="1440" height="960" loading="lazy"></figure>
+  </div>
+
+  <div class="prose">
+    <h3>Usage and Budgets: Spend You Can See and Steer</h3>
+    <p>Spend against the workspace budget by model tier and by agent, alerts at 80% and a pause at 100%, a paper trail for every raised budget, and read-only usage for members.</p>
+  </div>
+  <div class="duo">
+    <figure><img src="../assets/img/agentflow/usage-1.webp" alt="Usage and budgets, admin view" width="1440" height="960" loading="lazy"></figure>
+    <figure><img src="../assets/img/agentflow/usage-2.webp" alt="Spend report for finance" width="1440" height="960" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Visual Design and Accessibility</h2>
+    <p>A token-based design system with Light and Dark modes. Every colour, text style, spacing step and radius is a token, and every component in the UI kit is bound to them, so both themes always stay in sync.</p>
+    <p>Before handoff I ran an accessibility audit against WCAG AA: text layers that failed contrast went from 165 to 0, text smaller than 12 px from 15 to 0, and every interactive component got a visible focus state.</p>
+  </div>
+  <div class="duo peek">
+    <figure><a href="../assets/img/agentflow/ui-kit.webp" target="_blank" rel="noopener"><img class="img-light" src="../assets/img/agentflow/ui-kit.webp" alt="AgentFlow UI kit, light theme" loading="lazy" width="1600" height="3405"></a><a href="../assets/img/agentflow/ui-kit-dark.webp" target="_blank" rel="noopener"><img class="img-dark" src="../assets/img/agentflow/ui-kit-dark.webp" alt="AgentFlow UI kit, dark theme" loading="lazy" width="1600" height="3405"></a></figure>
+    <figure><a href="../assets/img/agentflow/foundations.webp" target="_blank" rel="noopener"><img src="../assets/img/agentflow/foundations.webp" alt="Foundations: accessibility audit, colour tokens, typography and spacing" loading="lazy" width="1600" height="6657"></a></figure>
+  </div>
+  <p class="cap">Click to open full size.</p>
+</section>
+
+<section class="sec prose">
+  <h2>Final Thoughts</h2>
+  <p>Designing AgentFlow challenged me to make something very powerful feel simple. I built a token-based design system with light and dark themes, and components with every state (empty, error, loading, success and disabled), so the prototype is ready to be built in code. Clear statuses, one place for each setting and a confirmation before anything risky keep the interface readable as the AI fleet grows.</p>
+</section>
+
+<section class="sec">
+  <div class="next">
+    <a href="burger-house.html"><small>Previous</small><b>Restaurant Website Design</b></a>
+    <a href="vm-wizard.html"><small>Next</small><b>Virtual Machine Wizard</b></a>
+  </div>
+</section>
+</div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-intro">
+        <h2>Let’s Work Together</h2>
+        <ul class="links">
+          <li><a href="https://linkedin.com/in/alona-ivashko" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mute">Profile and work history</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://www.behance.net/alonaivashko" target="_blank" rel="noopener"><span>Behance</span><span class="mute">Visual projects and case studies</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://t.me/hexaoxacyclononane" target="_blank" rel="noopener"><span>Telegram</span><span class="mute">@hexaoxacyclononane</span><i aria-hidden="true">↗</i></a></li>
+        </ul>
+      </div>
+      <form class="cform" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <p class="flabel">Write to me</p>
+        <input type="hidden" name="access_key" value="fdaaf715-24f7-4e24-b3c3-0e4110c125fe">
+        <input type="hidden" name="subject" value="New message from your portfolio site">
+        <input type="hidden" name="from_name" value="Portfolio site">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cf-row">
+          <label><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+        <div class="cf-foot"><button class="btn primary" type="submit">Send message</button><p class="cf-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="year">2026</span> Alona Ivashko</span>
+      <nav class="flinks" aria-label="Footer"><a href="../index.html">Home</a><a href="../work.html">Case studies</a><a href="../about.html">About</a></nav>
+      <a class="totop" href="#">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<button class="fab-top" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burger House case study</title>
+<meta name="description" content="Burger House restaurant website and admin panel: UX/UI case study by Alona Ivashko.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alona Ivashko">
+<meta property="og:title" content="Burger House: Restaurant Website Design · Alona Ivashko">
+<meta property="og:description" content="Burger House restaurant website and admin panel: UX/UI case study by Alona Ivashko.">
+<meta property="og:url" content="https://iv-alona.github.io/work/burger-house.html">
+<meta property="og:image" content="https://iv-alona.github.io/assets/og/burger-house.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<script>(function(){var d=document.documentElement,L=['en','uk','pl'];d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('lang');if(q&&L.indexOf(q)>-1)localStorage.setItem('lang',q);if(!l){var n=(navigator.language||'en').slice(0,2).toLowerCase();l=n==='uk'?'uk':n==='pl'?'pl':'en'}if(L.indexOf(l)<0)l='en';d.lang=l;if(l!=='en'){d.classList.add('i18n-wait');document.write('<script src="../i18n/'+l+'.js"><\/script>')}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="case">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html">Alona Ivashko</a>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="../work.html" aria-current="true">Case studies</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+  <div class="ctrl">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="uk" lang="uk" title="Українська">UA</button><button type="button" data-lang="pl" lang="pl" title="Polski">PL</button></div>
+    <button class="theme" type="button" aria-label="Dark theme"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</div></header>
+
+<main id="main">
+<section class="wrap case-hero">
+  <a class="back" href="../work.html">← All case studies</a>
+  <h1>Burger House: Restaurant Website Design</h1>
+  <p class="lead">Burger House is a popular gastro spot in the city centre with a loyal offline audience. Without a digital platform it couldn’t take online orders or manage customer flow at peak hours.</p>
+  <div class="meta">
+    <div><b>Industry</b>Food &amp; Beverage, E-commerce</div>
+    <div><b>Location</b>Sarny, Ukraine</div>
+    <div><b>My role</b>UX/UI and graphic design</div>
+    <div><b>Team</b>2 UX/UI, 2 graphic designers, PM, 2 front-end, 2 back-end</div>
+  </div>
+  <div class="tldr" aria-label="In short">
+    <div><b>Problem</b>A popular restaurant with no online ordering: 15–20 minute waits and a printed menu that goes out of date.</div>
+    <div><b>What I did</b>Personas, information architecture, visual assets and a mobile-first UI for ordering, plus an admin panel for staff.</div>
+    <div><b>Outcome</b>A mobile-first ordering website and an admin panel expected to cut order processing time by about 35%.</div>
+  </div>
+</section>
+<div class="wrap cover"><img class="img-light" src="../assets/img/burger-house/card.webp" alt="Burger House: admin dashboard on a laptop and the roll menu on a phone" width="2400" height="1500"><img class="img-dark" src="../assets/img/burger-house/card-dark.webp" alt="Burger House: admin dashboard on a laptop and the menu on a phone" width="2400" height="1500"></div>
+
+<div class="wrap">
+<section class="sec prose">
+  <h2>Goal</h2>
+  <p>Design a high-conversion, mobile-first website that lets customers order online effortlessly, plus an intuitive admin panel for staff to automate order processing and monitor stock in real time.</p>
+</section>
+<section class="sec">
+  <figure class="shot"><img src="../assets/img/burger-house/kiosk.webp" alt="The Burger House kiosk with outdoor seating in Sarny" width="1432" height="914" loading="lazy"><figcaption>The Burger House kiosk in the centre of Sarny</figcaption></figure>
+</section>
+
+<section class="sec">
+  <div class="prose"><h2>Problems to Solve</h2></div>
+  <div class="cards">
+    <div class="card"><h4>Digital Blind Spot</h4><p>Fast-deciding customers chose competitors; the brand was invisible to a large urban audience.</p></div>
+    <div class="card"><h4>Wait Times and Congestion</h4><p>Crowded queues and 15–20 minute waits for orders.</p></div>
+    <div class="card"><h4>The Static Menu</h4><p>Printed menus go out of date when ingredients run out or prices change.</p></div>
+    <div class="card"><h4>Low Average Check</h4><p>In a queue, people feel rushed and order “safe” options without looking at extras.</p></div>
+    <div class="card"><h4>Navigation</h4><p>A large menu with many categories is hard to browse on a phone.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Process</h2>
+    <p>Through targeted discovery we mapped the customer path to define an intuitive digital journey and explored a user-friendly admin panel. A competitor review assessed usability, core UX/UI patterns and the efficiency of ordering flows.</p>
+  </div>
+  <figure class="shot"><img class="img-light" src="../assets/img/burger-house/process.webp" alt="Design process in six steps: business research, audience and mapping, competitor analysis, ideation, wireframing, final prototype" width="1200" height="895" loading="lazy"><img class="img-dark" src="../assets/img/burger-house/process-dark.webp" alt="Design process in six steps: business research, audience and mapping, competitor analysis, ideation, wireframing, final prototype" width="1200" height="895" loading="lazy"></figure>
+</section>
+
+<section class="sec">
+  <div class="prose"><h2>Personas</h2></div>
+  <div class="cards">
+    <div class="card"><h4>Oleh, 35</h4><p class="mute">Project manager in sales. Strict 60-minute lunch break, orders on his phone while walking.</p><p><b>Goals:</b> fast navigation, accurate pickup time.</p><p><b>Pain points:</b> confusing checkout flows.</p></div>
+    <div class="card"><h4>Kateryna, 21</h4><p class="mute">University student. Orders for friends on Friday nights, on laptop or phone.</p><p><b>Goals:</b> best value (combos), discovering new items.</p><p><b>Pain points:</b> unexpected delivery fees, hard-to-find promotions.</p></div>
+    <div class="card"><h4>Oleksiy, 49</h4><p class="mute">The owner. Uses the admin panel on desktop or tablet.</p><p><b>Goals:</b> monitor revenue, spot top and weak items, manage prices and promotions without help.</p><p><b>Pain points:</b> adding new items and managing the core menu quickly.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose"><h2>Information Architecture</h2></div>
+  <figure class="shot"><a href="../assets/img/burger-house/user-flow.webp" target="_blank" rel="noopener"><img src="../assets/img/burger-house/user-flow.webp" alt="User flow from the main page through menu, cart and checkout to the order confirmation" width="3600" height="2307" loading="lazy"></a><figcaption>User flow: from the main page to a placed order or a call-back request</figcaption></figure>
+  <p class="fig-link"><a class="btn" href="https://www.figma.com/board/H3RNhTAbYnj5X6T0UMwf6F/Untitled?node-id=0-1" target="_blank" rel="noopener">Open the user flow in FigJam <span class="arr" aria-hidden="true">↗</span></a></p>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>Visual Assets and Menu Curation</h2>
+    <p>I designed the full visual identity of the digital menu. I combined Gemini for bespoke food images with Adobe Photoshop for retouching, colour consistency and background removal, then standardised the assets as Figma components for fast loading and a unified grid.</p>
+  </div>
+  <div class="duo pair">
+    <figure><img src="../assets/img/burger-house/retouch-boss-before.webp" alt="Boss burger: original photo" width="618" height="399" loading="lazy"><figcaption>Before</figcaption></figure>
+    <figure><img src="../assets/img/burger-house/retouch-boss-after.webp" alt="Boss burger: retouched menu visual" width="618" height="399" loading="lazy"><figcaption>After</figcaption></figure>
+  </div>
+  <div class="duo pair">
+    <figure><img src="../assets/img/burger-house/retouch-black-before.webp" alt="Black burger: original photo" width="618" height="399" loading="lazy"><figcaption>Before</figcaption></figure>
+    <figure><img src="../assets/img/burger-house/retouch-black-after.webp" alt="Black burger: retouched menu visual" width="618" height="399" loading="lazy"><figcaption>After</figcaption></figure>
+  </div>
+  <div class="prose"><h3>Promo Banners</h3><p>I also redesigned the promo banners for the website and social media, such as the Burger of the Week and a birthday discount.</p></div>
+  <div class="duo pair">
+    <figure><img src="../assets/img/burger-house/banner-week-1.webp" alt="Burger of the Week banner before the redesign" width="644" height="459" loading="lazy"><figcaption>Before</figcaption></figure>
+    <figure><img src="../assets/img/burger-house/banner-week-2.webp" alt="Burger of the Week banner after the redesign" width="644" height="459" loading="lazy"><figcaption>After</figcaption></figure>
+  </div>
+  <div class="duo pair">
+    <figure><img src="../assets/img/burger-house/banner-birthday-1.webp" alt="Birthday discount banner before the redesign" width="644" height="459" loading="lazy"><figcaption>Before</figcaption></figure>
+    <figure><img src="../assets/img/burger-house/banner-birthday-2.webp" alt="Birthday discount banner after the redesign" width="644" height="459" loading="lazy"><figcaption>After</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose"><h2>Low-Fidelity Sketches</h2></div>
+  <div class="trio tall">
+    <figure><img src="../assets/img/burger-house/sketch-1.webp" alt="Main page sketch: hero image, call to action, menu categories and map" width="561" height="1280" loading="lazy"></figure>
+    <figure><img src="../assets/img/burger-house/sketch-2.webp" alt="About page sketch: intro text, photo, our advantages, contacts and map" width="502" height="1280" loading="lazy"></figure>
+    <figure><img src="../assets/img/burger-house/sketch-3.webp" alt="Menu page sketch: category tabs and product cards with size, price and add to cart" width="487" height="1280" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="prose">
+    <h2>UI and High-Fidelity Design</h2>
+    <p>The visual language balances a premium dark aesthetic with high-contrast functional elements. A library of reusable components, from product cards to navigation buttons, keeps the interface scalable, accessible and easy to maintain as the menu grows.</p>
+  </div>
+  <figure class="shot"><a href="../assets/img/burger-house/ui-kit.webp" target="_blank" rel="noopener"><img src="../assets/img/burger-house/ui-kit.webp" alt="UI kit: buttons, colour palette, product cards with sold-out states, burger add-ons, phone input states and category tabs" width="1600" height="1750" loading="lazy"></a><figcaption>UI kit: colours, buttons, product cards and their states</figcaption></figure>
+  <div class="prose"><p>The final interface is mobile-first, so ordering is as intuitive as a visit to the restaurant, with easy burger customisation and a short checkout.</p></div>
+  <figure class="shot"><img src="../assets/img/burger-house/mobile-mockups.webp" alt="Four phone screens: main page, burger menu, about page and call-back pop-up" width="1600" height="1147" loading="lazy"></figure>
+  <figure class="shot"><a href="../assets/img/burger-house/mobile-screens.webp" target="_blank" rel="noopener"><img src="../assets/img/burger-house/mobile-screens.webp" alt="Full mobile screens: main page, about, burgers, drinks, order confirmation, 404 page and combo deals" width="2000" height="1691" loading="lazy"></a><figcaption>Full mobile screens, from the main page to the order confirmation</figcaption></figure>
+  <figure class="shot"><img src="../assets/img/burger-house/admin-dashboard.webp" alt="Admin dashboard: total orders, revenue, average check, sales charts, popular dishes and lowest performers" width="1572" height="1115" loading="lazy"><figcaption>Admin dashboard with summary statistics</figcaption></figure>
+  <figure class="shot"><img src="../assets/img/burger-house/admin-orders.webp" alt="Admin orders list with statuses and modals to add or edit dishes and categories" width="1600" height="1390" loading="lazy"><figcaption>Orders list and modals for editing dishes and categories</figcaption></figure>
+</section>
+
+<section class="sec">
+  <div class="prose"><h2>Results and Impact</h2></div>
+  <div class="cards">
+    <div class="card rose"><p>The Burger House ecosystem bridges a physical restaurant and an e-commerce platform, serving both customers and operations.</p></div>
+    <div class="card rose"><p>The admin dashboard is expected to cut order processing time by about 35%, removing manual errors and phone bottlenecks.</p></div>
+    <div class="card rose"><p>Combo deals and easy customisation are designed to increase cross-selling and the average order value.</p></div>
+    <div class="card rose"><p>A modular design system lets the owner add products and launch campaigns quickly.</p></div>
+  </div>
+  <figure class="shot"><img src="../assets/img/burger-house/mockup-menu.webp" alt="Burger House menu on a phone, a small tablet and a large tablet" width="1800" height="1394" loading="lazy"></figure>
+</section>
+
+<section class="sec">
+  <div class="next">
+    <a href="book-stay.html"><small>Previous</small><b>Hotel Booking Platform</b></a>
+    <a href="agentflow.html"><small>Next</small><b>AI Agent Management Platform</b></a>
+  </div>
+</section>
+</div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-intro">
+        <h2>Let’s Work Together</h2>
+        <ul class="links">
+          <li><a href="https://linkedin.com/in/alona-ivashko" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mute">Profile and work history</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://www.behance.net/alonaivashko" target="_blank" rel="noopener"><span>Behance</span><span class="mute">Visual projects and case studies</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://t.me/hexaoxacyclononane" target="_blank" rel="noopener"><span>Telegram</span><span class="mute">@hexaoxacyclononane</span><i aria-hidden="true">↗</i></a></li>
+        </ul>
+      </div>
+      <form class="cform" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <p class="flabel">Write to me</p>
+        <input type="hidden" name="access_key" value="fdaaf715-24f7-4e24-b3c3-0e4110c125fe">
+        <input type="hidden" name="subject" value="New message from your portfolio site">
+        <input type="hidden" name="from_name" value="Portfolio site">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cf-row">
+          <label><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+        <div class="cf-foot"><button class="btn primary" type="submit">Send message</button><p class="cf-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="year">2026</span> Alona Ivashko</span>
+      <nav class="flinks" aria-label="Footer"><a href="../index.html">Home</a><a href="../work.html">Case studies</a><a href="../about.html">About</a></nav>
+      <a class="totop" href="#">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<button class="fab-top" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+<script src="../site.js"></script>
+</body>
+</html>
