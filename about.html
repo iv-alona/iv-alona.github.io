@@ -17,7 +17,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<script>(function(){var d=document.documentElement,L=['en','uk','pl'];d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('lang');if(q&&L.indexOf(q)>-1)localStorage.setItem('lang',q);if(!l){var n=(navigator.language||'en').slice(0,2).toLowerCase();l=n==='uk'?'uk':n==='pl'?'pl':'en'}if(L.indexOf(l)<0)l='en';d.lang=l;if(l!=='en'){d.classList.add('i18n-wait');document.write('<script src="i18n/'+l+'.js"><\/script>')}}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement,L=['en','uk','pl'];d.classList.add('js');addEventListener('load',function(){d.classList.add('loaded')});try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('lang');if(q&&L.indexOf(q)>-1)localStorage.setItem('lang',q);if(!l){var n=(navigator.language||'en').slice(0,2).toLowerCase();l=n==='uk'?'uk':n==='pl'?'pl':'en'}if(L.indexOf(l)<0)l='en';d.lang=l;if(l!=='en'){d.classList.add('i18n-wait');document.write('<script src="i18n/'+l+'.js"><\/script>')}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&display=swap" rel="stylesheet">
