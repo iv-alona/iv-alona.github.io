@@ -132,12 +132,12 @@ h4 { font-size: 16px; letter-spacing: 0; font-weight: 600; }
   background: none; color: var(--ink-2); cursor: pointer; transition: color .15s, border-color .15s;
 }
 .theme:hover, .burger:hover { color: var(--ink); border-color: var(--line-2); }
-.theme .i-moon { display: none; }
-:root[data-theme="dark"] .theme .i-sun { display: none; }
-:root[data-theme="dark"] .theme .i-moon { display: block; }
+.theme .i-sun { display: none; }
+:root[data-theme="dark"] .theme .i-moon { display: none; }
+:root[data-theme="dark"] .theme .i-sun { display: block; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme .i-sun { display: none; }
-  :root:not([data-theme="light"]) .theme .i-moon { display: block; }
+  :root:not([data-theme="light"]) .theme .i-moon { display: none; }
+  :root:not([data-theme="light"]) .theme .i-sun { display: block; }
 }
 .burger { display: none; position: relative; }
 .burger span { position: absolute; left: 9px; right: 9px; height: 1.5px; background: currentColor; transition: transform .2s var(--ease), top .2s var(--ease); }
